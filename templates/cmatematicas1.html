@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    
+     <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+</nav>
+<h1>CUESTIONARIOS DE MATEMATICAS</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. ¿Cuál es una ecuación de primer grado?",
+  "2. ¿Cuánto vale x en x + 5 = 9?",
+  "3. ¿Cuánto vale x en 2x = 10?",
+  "4. Resuelve: 3x - 6 = 0",
+  "5. Resuelve: x/4 = 3",
+  "6. Resuelve: 5x + 2 = 17",
+  "7. ¿Cuál es el exponente de la incógnita en una ecuación de primer grado?",
+  "8. Resuelve: 4x - 3 = x + 9",
+  "9. Resuelve: 2(x + 3) = 14",
+  "10. Si x + x + x = 18, ¿cuánto vale x?"
+];
+
+var opciones = [
+  ["x² + 2x + 1 = 0", "2x + 3 = 7", "x³ = 8"],
+  ["3", "4", "5"],
+  ["6", "20", "5"],
+  ["x = 2", "x = -3", "x = 2"],
+  ["x = 7", "x = 12", "x = 3/4"],
+  ["x = 3", "x = 4", "x = 19/5"],
+  ["0", "1", "2"],
+  ["x = 2", "x = 3", "x = 4"],
+  ["x = 5", "x = 4", "x = 11"],
+  ["x = 9", "x = 15", "x = 6"]
+];
+
+var correctas = [1, 1, 2, 2, 1, 0, 1, 2, 1, 2];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 10) + "%";
+
+  if (actual == 10) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de 10";
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+<a href="{{ url_for('cmatematicas') }}" class="boton-volver">SIGUIENTE</a>
+
+</body>
+</html

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario de tipos de textos</title>
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    
+</nav>
+
+<h1>CUESTIONARIO DE TIPOS DE TEXTOS</h1>
+
+<div class="contenedor-quiz">
+
+    <div id="fondo"><div id="barra"></div></div>
+    <h3 id="pregunta"></h3>
+    <button id="a" onclick="responder(0)"></button>
+    <button id="b" onclick="responder(1)"></button>
+    <button id="c" onclick="responder(2)"></button>
+
+    <a href="{{ url_for('clengua2') }}" class="boton-volver">SIGUIENTE</a>
+
+</div>
+
+<script>
+var preguntas = [
+  "1. ¿Qué tipo de texto cuenta una historia con personajes, lugar y tiempo?",
+  "2. ¿Cuál es el propósito de un texto descriptivo?",
+  "3. ¿Qué tipo de texto explica un tema para informar al lector?",
+  "4. ¿Qué busca un texto argumentativo?",
+  "5. Una receta de cocina es un texto...",
+  "6. Un cuento es un texto...",
+  "7. Un manual de uso de un aparato es un texto...",
+  "8. ¿Qué tipo de texto usa versos, rima y expresa emociones?",
+  "9. Un artículo de opinión es un texto...",
+  "10. ¿Cuál es la estructura de un texto narrativo?",
+  "11. ¿Cuál es la estructura de un texto argumentativo?",
+  "12. Una noticia de periódico es un texto...",
+  "13. ¿Cuál de estas frases es descriptiva?",
+  "14. Un texto con verbos como mezcla, corta y coloca es...",
+  "15. Una enciclopedia y un libro de texto son textos..."
+];
+
+var opciones = [
+  ["Narrativo", "Instructivo", "Expositivo"],
+  ["Convencer al lector", "Mostrar cómo es algo o alguien", "Dar órdenes paso a paso"],
+  ["Narrativo", "Expositivo", "Poético"],
+  ["Dar instrucciones", "Describir un paisaje", "Convencer al lector con razones"],
+  ["Instructivo", "Argumentativo", "Narrativo"],
+  ["Narrativo", "Expositivo", "Instructivo"],
+  ["Descriptivo", "Argumentativo", "Instructivo"],
+  ["Expositivo", "Poético (lírico)", "Instructivo"],
+  ["Narrativo", "Instructivo", "Argumentativo"],
+  ["Inicio, nudo y desenlace", "Tesis, argumentos y conclusión", "Materiales y pasos"],
+  ["Inicio, nudo y desenlace", "Tesis, argumentos y conclusión", "Materiales y pasos"],
+  ["Poético", "Instructivo", "Informativo (periodístico)"],
+  ["Primero mezcla la harina con el huevo.", "Ayer Juan salió corriendo de la escuela.", "La casa era grande, de paredes blancas y techo rojo."],
+  ["Narrativo", "Poético", "Instructivo"],
+  ["Narrativos", "Expositivos", "Poéticos"]
+];
+
+var correctas = [0, 1, 1, 2, 0, 0, 2, 1, 2, 0, 1, 2, 2, 2, 1];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+
+</body>
+</html>

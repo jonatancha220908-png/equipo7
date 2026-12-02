@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+    <a href="{{ url_for('indice') }}">indice</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+</nav>
+    <h1>CUESTIONARIO DE ECOSISTEMAS</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. ¿Qué es un ecosistema?",
+  "2. ¿Cuáles son los componentes bióticos de un ecosistema?",
+  "3. ¿Cuál es un factor abiótico?",
+  "4. ¿Cómo se llaman los organismos que producen su propio alimento por fotosíntesis?",
+  "5. Un conejo que come pasto es un consumidor...",
+  "6. ¿Qué papel tienen los hongos y las bacterias que descomponen la materia muerta?",
+  "7. Un zorro que se come al conejo que comió pasto es un consumidor...",
+  "8. Una cadena alimenticia empieza con...",
+  "9. Un conjunto de individuos de la misma especie en un lugar es una...",
+  "10. Un conjunto de poblaciones de distintas especies que conviven en un lugar es una...",
+  "11. Las abejas y las flores tienen una relación de...",
+  "12. Una garrapata que vive de la sangre de un perro es un caso de...",
+  "13. ¿Cuál es un ecosistema terrestre?",
+  "14. ¿Cuál es un ecosistema acuático?",
+  "15. ¿Qué ecosistema tiene mucha lluvia y una gran biodiversidad?",
+  "16. ¿Qué pasa si desaparece una especie de una cadena alimenticia?",
+  "17. ¿De dónde viene la energía que sostiene a casi todos los ecosistemas?",
+  "18. ¿Cuál es una causa de pérdida de biodiversidad?"
+];
+
+var opciones = [
+  ["Solo los seres vivos de un lugar", "Los seres vivos y el medio físico donde viven, con sus relaciones", "Solo el clima de una región"],
+  ["Los seres vivos", "El agua, el suelo y la luz", "Las rocas y los minerales"],
+  ["Un hongo", "La temperatura", "Una bacteria"],
+  ["Descomponedores", "Consumidores", "Productores"],
+  ["Primario", "Secundario", "Productor"],
+  ["Productores", "Descomponedores", "Consumidores terciarios"],
+  ["Primario", "Productor", "Secundario"],
+  ["Un carnívoro", "Un descomponedor", "Un productor"],
+  ["Población", "Comunidad", "Bioma"],
+  ["Población", "Bioma", "Comunidad"],
+  ["Parasitismo", "Depredación", "Mutualismo"],
+  ["Parasitismo", "Mutualismo", "Comensalismo"],
+  ["Arrecife de coral", "Desierto", "Río"],
+  ["Pastizal", "Desierto", "Lago"],
+  ["Selva tropical", "Tundra", "Desierto"],
+  ["No pasa nada", "Se afecta el equilibrio del ecosistema", "Aumentan todas las demás especies"],
+  ["El Sol", "El suelo", "Los descomponedores"],
+  ["La reforestación", "La deforestación", "La conservación"]
+];
+
+var correctas = [1, 0, 1, 2, 0, 1, 2, 2, 0, 2, 2, 0, 1, 2, 0, 1, 0, 1];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+
+</body>
+</html>

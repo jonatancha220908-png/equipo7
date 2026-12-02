@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    
+</head>
+
+<body>
+
+    <nav>
+        <a href="{{ url_for('inicio') }}">Inicio</a>
+        <a href="{{ url_for('materias') }}">Materias</a>
+         <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+        <a href="{{ url_for('glosario') }}">glosario</a>
+    </nav>
+
+    <div class="pagina">
+
+        <h1>Matemáticas</h1>
+        <p class="centro">Ecuaciones de primer, segundo y tercer grado</p>
+
+        <div class="centro">
+            <button class="boton" onclick="saludar()">¿Cómo uso esta página?</button>
+            <button class="boton" onclick="cambiarColor()">cambiar fondo</button>
+            <button class="boton" onclick="colorNormal()">Fondo normal</button>
+        </div>
+
+        <br>
+        <div class="dos-mitades">
+            <div class="mitad">
+
+        
+        <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido(1)">Primer grado (ecuación lineal) - haz clic aquí</h2>
+
+            <div id="contenido1" class="contenido">
+                <p>Es una ecuación donde la incógnita <b>x</b> no tiene exponente. Tiene <b>una</b> solución.</p>
+                <p class="formula">ax + b = 0 → x = -b ÷ a</p>
+
+                <p><b>Pasos para resolverla:</b></p>
+                <ol>
+                    <li>Pasa los términos con x a un lado y los números al otro (cambian de signo).</li>
+                    <li>Reduce los términos semejantes.</li>
+                    <li>Despeja x dividiendo entre el número que lo acompaña.</li>
+                    <li>Comprueba sustituyendo el resultado.</li>
+                </ol>
+
+                <p><b>Ejemplo:</b> 2x + 3 = 11</p>
+                <p id="mensaje1" class="respuesta">Solución: x = ?</p>
+
+                <p><b>Ejercicios:</b></p>
+                <ol type="a">
+                    <li>3x - 5 = 10</li>
+                    <li>4x + 2 = 18</li>
+                    <li>6x - 4 = 2x + 8</li>
+                </ol>
+                <p id="respuestas1" class="respuesta">Respuestas de los ejercicios: (ocultas)</p>
+
+                <button class="boton" onclick="cambiarMensaje1()">Ver solución y respuestas</button>
+                 <video width="100%" controls>
+              <source src="{{ url_for('static', filename='video1.mp4') }}" type="video/mp4">
+            </video> 
+            </div>
+        </div>
+
+        <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido(2)">Segundo grado (ecuación cuadrática) - haz clic aquí</h2>
+
+            <div id="contenido2" class="contenido">
+                <p>La incógnita está elevada al cuadrado. Puede tener <b>dos</b>, <b>una</b> o <b>ninguna</b> solución real.</p>
+                <p class="formula">ax² + bx + c = 0</p>
+                <p class="formula">x = (-b ± √(b² - 4ac)) ÷ 2a</p>
+
+                <p>El <b>discriminante</b> D = b² - 4ac te dice cuántas soluciones hay:</p>
+                <ul>
+                    <li>Si D es mayor que 0: dos soluciones distintas.</li>
+                    <li>Si D es igual a 0: una solución.</li>
+                    <li>Si D es menor que 0: no hay soluciones reales.</li>
+                </ul>
+
+                <p><b>Ejemplo:</b> x² - 5x + 6 = 0</p>
+                <p id="mensaje2" class="respuesta">Solución: x = ?</p>
+
+                <p><b>Ejercicios:</b></p>
+                <ol type="a">
+                    <li>x² - 7x + 12 = 0</li>
+                    <li>x² - 9 = 0</li>
+                    <li>x² + 2x - 8 = 0</li>
+                </ol>
+                <p id="respuestas2" class="respuesta">Respuestas de los ejercicios: (ocultas)</p>
+
+                <button class="boton" onclick="cambiarMensaje2()">Ver solución y respuestas</button>
+                 <video width="100%" controls>
+              <source src="{{ url_for('static', filename='video2.mp4') }}" type="video/mp4">
+            </video>
+            </div>         
+        </div>
+        <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido(3)">Tercer grado (ecuación cúbica) - haz clic aquí</h2>
+
+            <div id="contenido3" class="contenido">
+                <p>La incógnita está elevada al cubo. Tiene <b>hasta tres</b> soluciones reales.</p>
+                <p class="formula">ax³ + bx² + cx + d = 0</p>
+
+                <p><b>Método (cuando el número de x³ es 1):</b></p>
+                <ol>
+                    <li>Prueba con los divisores del número sin x (±1, ±2, ±3, etc.) hasta que uno dé 0. Esa es una raíz r.</li>
+                    <li>Si x = r da 0, entonces (x - r) es un factor.</li>
+                    <li>Divide entre (x - r) con división sintética. Queda una ecuación de segundo grado.</li>
+                    <li>Resuelve esa ecuación con la fórmula general.</li>
+                </ol>
+
+                <p><b>Ejemplo:</b> x³ - 6x² + 11x - 6 = 0</p>
+                <p id="mensaje3" class="respuesta">Solución: x = ?</p>
+
+                <p><b>Ejercicios:</b></p>
+                <ol type="a">
+                    <li>x³ - 2x² - x + 2 = 0</li>
+                    <li>x³ - 7x + 6 = 0</li>
+                </ol>
+                <p id="respuestas3" class="respuesta">Respuestas de los ejercicios: (ocultas)</p>
+
+                <button class="boton" onclick="cambiarMensaje3()">Ver solución y respuestas</button>
+                <video width="100%" controls>
+              <source src="{{ url_for('static', filename='video3.mp4') }}" type="video/mp4">
+            </video> 
+            </div>
+        </div>
+        
+        </div>
+        <div class="mitad">
+
+        
+        <div class="recuadro centro">
+            <h2>¿Cómo se ven las soluciones?</h2>
+            <p>Las soluciones son los puntos donde la gráfica cruza el eje x. Haz clic en la imagen.</p>
+
+            <img id="miImagen" src="{{ url_for('static', filename='imagenes/grafica1.png') }}" alt="Gráfica" onclick="mensajeImagen()">
+            <br><br>
+
+            <button class="boton" onclick="cambiarImagen1()">Primer grado</button>
+            <button class="boton" onclick="cambiarImagen2()">Segundo grado</button>
+            <button class="boton" onclick="cambiarImagen3()">Tercer grado</button>
+        </div>
+
+        <a class="boton" href="{{ url_for('materias') }}">VOLVER</a>
+
+    </div>
+        </div>
+    </div>
+
+    <script>
+            
+        function saludar() {
+            alert("¡Hola! Bienvenido a Matemáticas. Haz clic en el título de cada tema para abrirlo.");
+        }
+
+    
+         function cambiarColor() {
+        document.body.classList.add("fondo-azul");
+    }
+
+    function colorNormal() {
+        document.body.classList.remove("fondo-azul");
+    }
+    
+        function mensajeImagen() {
+            alert("¡Fíjate en los puntos rojos! Son las soluciones de la ecuación.");
+        }
+
+    
+        function cambiarImagen1() {
+            document.getElementById("miImagen").src = "/static/imagenes/grafica1.png";
+        }
+
+        function cambiarImagen2() {
+            document.getElementById("miImagen").src = "/static/imagenes/grafica2.png";
+        }
+
+        function cambiarImagen3() {
+            document.getElementById("miImagen").src = "/static/imagenes/grafica3.png"
+        }
+    
+        function mostrarContenido(numero) {
+           let elegido = document.getElementById("contenido" + numero);
+           let estabaAbierto = elegido.style.display === "block";
+
+          document.getElementById("contenido1").style.display = "none";
+          document.getElementById("contenido2").style.display = "none";
+          document.getElementById("contenido3").style.display = "none";
+
+    if (estabaAbierto === false) {
+        elegido.style.display = "block";
+    }
+}
+
+        function cambiarMensaje1() {
+            document.getElementById("mensaje1").textContent =
+                "2x = 11 - 3 → 2x = 8 → x = 8 ÷ 2 → x = 4. Comprobación: 2(4) + 3 = 11, es correcto.";
+            document.getElementById("respuestas1").textContent =
+                "Respuestas de los ejercicios: a) x = 5, b) x = 4, c) x = 3";
+        }
+
+        function cambiarMensaje2() {
+            document.getElementById("mensaje2").textContent =
+                "a = 1, b = -5, c = 6. D = (-5)² - 4(1)(6) = 25 - 24 = 1. x = (5 ± √1) ÷ 2, entonces x = 3 y x = 2.";
+            document.getElementById("respuestas2").textContent =
+                "Respuestas de los ejercicios: a) x = 3 y x = 4, b) x = 3 y x = -3, c) x = 2 y x = -4";
+        }
+
+        function cambiarMensaje3() {
+            document.getElementById("mensaje3").textContent =
+                "Probamos x = 1: 1 - 6 + 11 - 6 = 0, así que (x - 1) es factor. Al dividir queda x² - 5x + 6 = (x - 2)(x - 3). Soluciones: x = 1, x = 2 y x = 3.";
+            document.getElementById("respuestas3").textContent =
+                "Respuestas de los ejercicios: a) x = 1, x = 2 y x = -1, b) x = 1, x = 2 y x = -3";
+        }       
+        
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Búsqueda de alumnos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <h2>Buscar registro</h2>
+
+    <form action="/buscar" method="POST">
+
+        <label>Ingrese el ID</label>
+
+        <input type="text" name="dato" required>
+
+        <button type="submit">
+            Buscar
+        </button>
+
+    </form>
+
+    {% if mensaje %}
+
+        <p>{{ mensaje }}</p>
+
+    {% endif %}
+
+    {% if informacion %}
+
+        <h2>Información encontrada</h2>
+
+        <table border="1">
+
+            {% for campo, valor in informacion.items() %}
+
+            <tr>
+                <th>{{ campo }}</th>
+                <td>{{ valor }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% endif %}
+
+</body>
+
+</html>

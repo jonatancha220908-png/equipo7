@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lengua y Comunicación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="{{ url_for('inicio') }}">Inicio</a>
+        <a href="{{ url_for('materias') }}">Materias</a>
+        <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+        <a href="{{ url_for('glosario') }}">glosario</a>
+    </nav>
+
+    <h1>LENGUA Y COMUNICACION</h1>
+
+    <div>
+        <button class="boton" onclick="saludar()">¿Cómo uso esta página?</button>
+        <button class="boton" onclick="cambiarColor()">Cambiar fondo</button>
+        <button class="boton" onclick="colorNormal()">Fondo normal</button>
+    </div>
+
+    <div class="seccion">
+        <h2>TIPOS DE TEXTO</h2>
+
+        <div class="cuadricula">
+
+            <div class="tema">
+                <h3>1. TEXTO NARRATIVO</h3>
+                <img src="{{ url_for('static', filename='imagenes/narrativo.png') }}" alt="Texto narrativo">
+                <p>Cuenta una historia, real o imaginaria, en la que unos personajes realizan acciones en un lugar y tiempo determinados.</p>
+                <h4>Ejemplo:</h4>
+                <p>"El joven caminaba por el bosque cuando escuchó un ruido extraño. Al voltear, vio un castillo en la colina..."</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Tiene narrador, personajes, espacio, tiempo y acciones.</li>
+                    <li>Los hechos siguen un orden, cronológico o alterado.</li>
+                    <li>Usa verbos de acción, generalmente en pasado.</li>
+                    <li>Incluye descripciones y diálogos.</li>
+                </ul>
+                <h4>Estructura:</h4>
+                <p>Inicio → Nudo → Desenlace</p>
+            </div>
+
+            <div class="tema">
+                <h3>2. TEXTO DESCRIPTIVO</h3>
+                <img src="{{ url_for('static', filename='imagenes/descriptivo.png') }}" alt="Texto descriptivo">
+                <p>Explica cómo es una persona, animal, objeto, lugar o situación, de modo que el lector pueda imaginarlo.</p>
+                <h4>Ejemplo:</h4>
+                <p>"El lago tenía aguas cristalinas, rodeado de montañas cubiertas de pinos. El aire era fresco y el cielo, de un azul intenso."</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Usa muchos adjetivos, comparaciones y metáforas.</li>
+                    <li>Incluye detalles de los sentidos.</li>
+                    <li>Predominan los verbos de estado.</li>
+                    <li>Puede ser objetiva o subjetiva.</li>
+                </ul>
+                <h4>Estructura:</h4>
+                <p>Presentación → Detalles → Conclusión</p>
+            </div>
+
+            <div class="tema">
+                <h3>3. TEXTO EXPOSITIVO</h3>
+                <img src="{{ url_for('static', filename='imagenes/expositivo.png') }}" alt="Texto expositivo">
+                <p>Explica o da a conocer un tema de manera clara y objetiva para que el lector lo comprenda.</p>
+                <h4>Ejemplo:</h4>
+                <p>"El sistema solar está formado por el Sol, ocho planetas, planetas enanos, satélites, asteroides, cometas y otros cuerpos celestes."</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Lenguaje claro, preciso y formal.</li>
+                    <li>Se basa en datos comprobables, sin opiniones.</li>
+                    <li>Usa la tercera persona y el presente.</li>
+                    <li>Se apoya en ejemplos, comparaciones e imágenes.</li>
+                </ul>
+                <h4>Estructura:</h4>
+                <p>Introducción → Desarrollo → Conclusión</p>
+            </div>
+
+            <div class="tema">
+                <h3>4. TEXTO ARGUMENTATIVO</h3>
+                <img src="{{ url_for('static', filename='imagenes/argumentativo.png') }}" alt="Texto argumentativo">
+                <p>Defiende una opinión o postura con razones para convencer al lector.</p>
+                <h4>Ejemplo:</h4>
+                <p>"Deberíamos usar menos plástico, porque contamina los ríos y daña a los animales. Por lo tanto, es mejor llevar nuestras propias bolsas."</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Tiene una tesis, que es la idea que se defiende.</li>
+                    <li>Presenta argumentos: datos, ejemplos o citas de expertos.</li>
+                    <li>Usa conectores como "sin embargo" y "por lo tanto".</li>
+                    <li>Puede refutar la postura contraria.</li>
+                </ul>
+                <h4>Estructura:</h4>
+                <p>Introducción (tesis) → Desarrollo (argumentos) → Conclusión</p>
+            </div>
+
+            <div class="tema">
+                <h3>5. TEXTO INSTRUCTIVO</h3>
+                <img src="{{ url_for('static', filename='imagenes/instructivo.png') }}" alt="Texto instructivo">
+                <p>Indica paso a paso cómo hacer algo, usar algo o comportarse en una situación.</p>
+                <h4>Ejemplo:</h4>
+                <p>"1. Mezcla la harina con el azúcar. 2. Agrega los huevos y la leche. 3. Hornea a 180 °C por 30 minutos."</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Lenguaje claro, directo y sin adornos.</li>
+                    <li>Verbos en infinitivo, imperativo o con "se".</li>
+                    <li>Pasos numerados o con viñetas, en orden lógico.</li>
+                    <li>Usa conectores: "primero", "después", "finalmente".</li>
+                </ul>
+                <h4>Estructura:</h4>
+                <p>Título → Objetivo → Materiales → Pasos → Recomendaciones</p>
+            </div>
+
+            <div class="tema">
+                <h3>6. TEXTO DIÁLOGO</h3>
+                <img src="{{ url_for('static', filename='imagenes/dialogo.png') }}" alt="Texto diálogo">
+                <p>Reproduce una conversación entre dos o más personas.</p>
+                <h4>Ejemplo:</h4>
+                <p>—Hola, ¿cómo estás?<br>—Muy bien, gracias. ¿Y tú?<br>—También bien. ¿Vamos al cine?</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Alterna turnos de habla entre los participantes.</li>
+                    <li>Se marca con guiones largos (—), con el nombre o con comillas.</li>
+                    <li>Usa signos de interrogación y exclamación.</li>
+                    <li>Puede ser oral o escrito, formal o informal.</li>
+                </ul>
+            </div>
+
+            <div class="tema">
+                <h3>7. TEXTO LÍRICO</h3>
+                <img src="{{ url_for('static', filename='imagenes/lirico.png') }}" alt="Texto lírico">
+                <p>Expresa sentimientos, emociones y pensamientos del autor, y busca provocar emociones en el lector.</p>
+                <h4>Ejemplo:</h4>
+                <p>"En el silencio de la noche<br>mi corazón te nombra,<br>y en cada estrella encuentro<br>un poco de tu mirada."</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Se organiza en versos y estrofas.</li>
+                    <li>Tiene ritmo y, muchas veces, rima.</li>
+                    <li>Usa figuras literarias como metáfora e hipérbole.</li>
+                    <li>Lenguaje poético y subjetivo, en primera persona.</li>
+                </ul>
+            </div>
+
+            <div class="tema">
+                <h3>8. TEXTO DRAMÁTICO</h3>
+                <img src="{{ url_for('static', filename='imagenes/dramatico.png') }}" alt="Texto dramático">
+                <p>Está escrito para ser representado ante un público, con actores en un escenario.</p>
+                <h4>Ejemplo:</h4>
+                <p>(Entra Ana, nerviosa.)<br>Ana: ¿Estás listo?<br>Pedro: Sí, vamos.</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Se compone casi por completo de diálogos.</li>
+                    <li>Se divide en actos, escenas y cuadros.</li>
+                    <li>Incluye acotaciones: indicaciones entre paréntesis.</li>
+                    <li>Los personajes se muestran por lo que dicen y hacen, sin narrador.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>MOVIMIENTOS LITERARIOS</h2>
+        <button class="boton" onclick="mostrardefinicion()">DEFINICIÓN</button>
+
+        <div class="cuadricula">
+
+            <div class="tema">
+                <h3>1. RENACIMIENTO</h3>
+                <img src="{{ url_for('static', filename='imagenes/renacimiento.png') }}" alt="Renacimiento">
+                <p><b>Época:</b> siglos XV y XVI</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Antropocentrismo: el ser humano en el centro.</li>
+                    <li>Rescata los valores de los autores clásicos.</li>
+                    <li>Temas: amor, mitología y naturaleza.</li>
+                </ul>
+                <h4>Obras:</h4>
+                <p>El príncipe (Maquiavelo), Orlando furioso (Ariosto) y los sonetos de Shakespeare.</p>
+            </div>
+
+            <div class="tema">
+                <h3>2. BARROCO</h3>
+                <img src="{{ url_for('static', filename='imagenes/barroco.png') }}" alt="Barroco">
+                <p><b>Época:</b> siglo XVII</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Uso abundante de figuras y recursos literarios.</li>
+                    <li>Temas: amor, mentira, desengaño y muerte.</li>
+                    <li>Destacó mucho la literatura española.</li>
+                </ul>
+                <h4>Obras:</h4>
+                <p>Fuenteovejuna (Lope de Vega), El burlador de Sevilla (Tirso de Molina) y La vida es sueño (Calderón de la Barca).</p>
+            </div>
+
+            <div class="tema">
+                <h3>3. NEOCLASICISMO</h3>
+                <img src="{{ url_for('static', filename='imagenes/neoclasicismo.png') }}" alt="Neoclasicismo">
+                <p><b>Época:</b> siglo XVIII</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Imita la perfección de los clásicos de Roma y Grecia.</li>
+                    <li>Predomina la razón.</li>
+                    <li>Valores: orden, armonía y belleza.</li>
+                    <li>Fue crítico del Barroco.</li>
+                </ul>
+                <h4>Obra:</h4>
+                <p>El sí de las niñas (Leandro Fernández de Moratín).</p>
+            </div>
+
+            <div class="tema">
+                <h3>4. ROMANTICISMO</h3>
+                <img src="{{ url_for('static', filename='imagenes/romanticismo.png') }}" alt="Romanticismo">
+                <p><b>Época:</b> fines del siglo XVIII y siglo XIX</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Valora la sensibilidad del autor, sobre todo en la poesía.</li>
+                    <li>Se aleja del mundo racional.</li>
+                    <li>Prefiere leyendas, mitos y tradiciones.</li>
+                </ul>
+                <h4>Obras:</h4>
+                <p>Los Miserables (Victor Hugo), Las desventuras del joven Werther (Goethe) y Frankenstein (Mary Shelley).</p>
+            </div>
+
+            <div class="tema">
+                <h3>5. REALISMO</h3>
+                <img src="{{ url_for('static', filename='imagenes/realismo.png') }}" alt="Realismo">
+                <p><b>Época:</b> siglo XIX</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Se opuso al Romanticismo.</li>
+                    <li>Representa fielmente la realidad, sobre todo en la novela.</li>
+                    <li>Lenguaje preciso y narradores objetivos.</li>
+                </ul>
+                <h4>Obras:</h4>
+                <p>Madame Bovary (Flaubert), Crimen y castigo (Dostoyevski) y Guerra y paz (Tolstói).</p>
+            </div>
+
+            <div class="tema">
+                <h3>6. MODERNISMO</h3>
+                <img src="{{ url_for('static', filename='imagenes/modernismo.png') }}" alt="Modernismo">
+                <p><b>Época:</b> fines del siglo XIX</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Nació en América Latina e influyó en España.</li>
+                    <li>Renueva el lenguaje con un estilo refinado y musical.</li>
+                    <li>No se debe confundir con la modernidad filosófica.</li>
+                </ul>
+                <h4>Obras:</h4>
+                <p>Azul... (Rubén Darío) y Platero y yo (Juan Ramón Jiménez).</p>
+            </div>
+
+            <div class="tema">
+                <h3>7. VANGUARDISMO</h3>
+                <img src="{{ url_for('static', filename='imagenes/vanguardismo.png') }}" alt="Vanguardismo">
+                <p><b>Época:</b> siglo XX</p>
+                <h4>Características:</h4>
+                <ul>
+                    <li>Rompe con lo tradicional.</li>
+                    <li>Experimenta con nuevas formas.</li>
+                </ul>
+                <h4>Obra:</h4>
+                <p>Poeta en Nueva York (Federico García Lorca).</p>
+            </div>
+
+        </div>
+    </div>
+
+    <a class="boton-volver" href="{{ url_for('materias') }}">VOLVER</a>
+
+
+    <script>
+        function saludar() {
+            alert("¡Hola! Bienvenido a LENGUA Y COMUNICACION. Aquí puedes ver los tipos de texto y los movimientos literarios.");
+        }
+
+        function cambiarColor() {
+            document.body.classList.add("fondo-azul");
+        }
+
+        function colorNormal() {
+            document.body.classList.remove("fondo-azul");
+        }
+
+        function mostrardefinicion() {
+            alert("Los movimientos literarios son corrientes que agrupan a autores y obras de una misma época, con ideas y estilo parecidos.");
+        }
+    </script>
+
+</body>
+</html>

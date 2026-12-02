@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    </nav>
+<h1>CUESTIONARIOS DE CIENCIAS</h1>
+    <div class="contenedor-cosas">
+
+    <a href="{{ url_for('cciencias1') }}" class="tarjetas">   
+        <h2>SISTEMAS TERRESTRES</h2>
+    </a>
+
+    <a href="{{ url_for('cciencias2') }}" class="tarjetas">      
+        <h2>ECOSISTEMAS</h2>
+    </a>  
+
+
+    
+
+    <a href="{{ url_for('cuestionarios') }}" class="boton-volver">VOLVER</a>
+
+        
+</body>
+</html>

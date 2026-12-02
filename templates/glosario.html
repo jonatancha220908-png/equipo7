@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">Glosario</a>
+</nav>
+
+<div class="pagina">
+    <h1>GLOSARIO</h1>
+    <input id="buscar" type="text" placeholder="Busca un término (ejemplo: ontología)" oninput="filtrar()">
+
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('mates')">MATEMÁTICAS - haz clic aquí</h2>
+        <div id="mates" class="contenido">
+            <div class="termino"><b>Ecuación</b>Igualdad entre expresiones que tiene una o más incógnitas.</div>
+            <div class="termino"><b>Incógnita</b>Valor desconocido que se representa con una letra, normalmente x.</div>
+            <div class="termino"><b>Solución o raíz</b>Valor de la incógnita que hace verdadera la igualdad.</div>
+            <div class="termino"><b>Ecuación de primer grado</b>Ecuación donde la incógnita tiene exponente 1.<div class="ejemplo">Ejemplo: 2x + 3 = 7</div></div>
+            <div class="termino"><b>Ecuación de segundo grado</b>Ecuación donde el mayor exponente de la incógnita es 2. Su forma general es ax² + bx + c = 0.<div class="ejemplo">Ejemplo: x² − 5x + 6 = 0</div></div>
+            <div class="termino"><b>Ecuación de tercer grado</b>Ecuación donde el mayor exponente de la incógnita es 3. Su forma general es ax³ + bx² + cx + d = 0.<div class="ejemplo">Ejemplo: x³ − 8 = 0</div></div>
+            <div class="termino"><b>Discriminante</b>Es b² - 4ac. En una ecuación de segundo grado indica cuántas soluciones reales tiene: si es negativo, no tiene soluciones reales.</div>
+        </div>
+    </div>
+
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('lengua')">LENGUA Y COMUNICACIÓN - haz clic aquí</h2>
+        <div id="lengua" class="contenido">
+            <div class="termino"><b>Texto narrativo</b>Cuenta una historia con personajes, lugar y tiempo. Tiene inicio, nudo y desenlace.</div>
+            <div class="termino"><b>Texto descriptivo</b>Muestra cómo es algo o alguien: sus características y detalles.</div>
+            <div class="termino"><b>Texto expositivo</b>Explica un tema para informar al lector.</div>
+            <div class="termino"><b>Texto argumentativo</b>Busca convencer al lector con razones. Tiene tesis, argumentos y conclusión.</div>
+            <div class="termino"><b>Texto instructivo</b>Da pasos para hacer algo.<div class="ejemplo">Ejemplo: una receta o el manual de un aparato.</div></div>
+            <div class="termino"><b>Texto poético (lírico)</b>Usa versos y lenguaje cuidado para expresar emociones.</div>
+            <div class="termino"><b>Renacimiento</b>Movimiento que rescata la cultura grecolatina y pone al ser humano en el centro.</div>
+            <div class="termino"><b>Romanticismo</b>Movimiento que exalta los sentimientos y la libertad.</div>
+            <div class="termino"><b>Realismo</b>Movimiento que retrata la vida cotidiana tal como es.</div>
+            <div class="termino"><b>Modernismo</b>Movimiento que busca la belleza formal y la musicalidad. Su principal representante es Rubén Darío.</div>
+            <div class="termino"><b>Vanguardias</b>Movimientos del siglo XX que rompen con lo tradicional y experimentan con nuevas formas.</div>
+        </div>
+    </div>
+
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('ciencias')">CIENCIAS - haz clic aquí</h2>
+        <div id="ciencias" class="contenido">
+            <div class="termino"><b>Ecosistema</b>Conjunto de los seres vivos y el medio físico donde viven, con las relaciones entre ellos.</div>
+            <div class="termino"><b>Factor biótico</b>Parte viva de un ecosistema.</div>
+            <div class="termino"><b>Factor abiótico</b>Parte sin vida de un ecosistema.<div class="ejemplo">Ejemplo: la temperatura, el agua, la luz.</div></div>
+            <div class="termino"><b>Productor</b>Organismo que produce su propio alimento por fotosíntesis.</div>
+            <div class="termino"><b>Consumidor</b>Organismo que se alimenta de otros seres vivos. Puede ser primario, secundario o terciario.</div>
+            <div class="termino"><b>Descomponedor</b>Hongos y bacterias que descomponen la materia muerta.</div>
+            <div class="termino"><b>Geosfera</b>La parte sólida de la Tierra: corteza, manto y núcleo.</div>
+            <div class="termino"><b>Hidrosfera</b>Toda el agua del planeta.</div>
+            <div class="termino"><b>Atmósfera</b>Capa de gases que rodea la Tierra.</div>
+            <div class="termino"><b>Biosfera</b>Conjunto de todos los seres vivos.</div>
+            <div class="termino"><b>Criosfera</b>La parte congelada de la hidrosfera.</div>
+        </div>
+    </div>
+
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('humanidades')">HUMANIDADES - haz clic aquí</h2>
+        <div id="humanidades" class="contenido">
+            <div class="termino"><b>Asombro admirativo</b>Surge ante lo bello, lo grandioso o lo sublime.</div>
+            <div class="termino"><b>Asombro de extrañeza</b>Surge ante lo desconocido o lo que no entendemos. Nos lleva a preguntar e investigar.</div>
+            <div class="termino"><b>Asombro de angustia</b>Surge ante lo terrible o lo que nos rebasa, como la muerte. Nos hace pensar en nuestra fragilidad.</div>
+            <div class="termino"><b>Ontología</b>Rama de la filosofía que estudia el ser: qué es lo que existe.</div>
+            <div class="termino"><b>Metafísica</b>Estudia la realidad en su conjunto y sus principios últimos, lo que va más allá de lo que podemos medir o ver.</div>
+            <div class="termino"><b>Moral</b>Conjunto de normas, costumbres y valores que una sociedad considera correctos. Viene del latín mores.</div>
+            <div class="termino"><b>Ética</b>Reflexión filosófica sobre la moral: por qué algo es bueno o malo. Viene del griego ethos.</div>
+        </div>
+    </div>
+</div>
+<script>
+
+    function abrir(id) {
+        var caja = document.getElementById(id);
+        if (caja.style.display == "block") {
+            caja.style.display = "none";
+        } else {
+            caja.style.display = "block";
+        }
+    }
+
+    function filtrar() {
+        var texto = document.getElementById("buscar").value.toLowerCase();
+        var terminos = document.getElementsByClassName("termino");
+        var secciones = document.getElementsByClassName("contenido");
+
+        for (var i = 0; i < terminos.length; i++) {
+            if (terminos[i].textContent.toLowerCase().includes(texto)) {
+                terminos[i].style.display = "block";
+            } else {
+                terminos[i].style.display = "none";
+            }
+        }
+
+        if (texto != "") {
+            for (var j = 0; j < secciones.length; j++) {
+                secciones[j].style.display = "block";
+            }
+        }
+    }
+</script>

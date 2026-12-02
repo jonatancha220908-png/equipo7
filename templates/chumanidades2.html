@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    
+</nav>
+    <h1>CUESTIONARIO DE ONTOLOGIA</h1>
+
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. ¿Qué estudia la ontología?",
+  "2. La palabra ontología viene del griego ontos y...",
+  "3. ¿Qué significa ontos?",
+  "4. ¿Cuál es una pregunta ontológica?",
+  "5. Preguntarte si la justicia existe igual que una mesa es una pregunta...",
+  "6. La ontología suele verse como una parte de la...",
+  "7. ¿Qué tipos de cosas hay (objetos, personas, ideas)? Es una pregunta de...",
+  "8. ¿Qué otra pregunta se hace la ontología?",
+  "9. La ontología estudia las características más generales de...",
+  "10. Preguntarse si un número existe igual que un objeto es un tema de..."
+];
+
+var opciones = [
+  ["Las emociones", "El ser", "Las normas de conducta"],
+  ["logos", "ethos", "mores"],
+  ["Estudio", "Costumbre", "Ser"],
+  ["¿Qué hora es?", "¿Qué significa que algo exista?", "¿Qué hay de comer hoy?"],
+  ["Ontológica", "De cocina", "Matemática"],
+  ["Ética", "Biología", "Metafísica"],
+  ["Ontología", "Geografía", "Física"],
+  ["¿Cuánto cuesta un libro?", "¿Qué es lo que cambia y qué es lo que permanece?", "¿Quién ganó el partido?"],
+  ["Lo que existe", "Lo que está de moda", "Lo que se compra"],
+  ["Ética", "Ontología", "Estética"]
+];
+
+var correctas = [1, 0, 2, 1, 0, 2, 0, 1, 0, 1];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+<a href="{{ url_for('chumanidades3') }}" class="boton-volver">SIGUIENTE</a>
+
+
+</body>
+</html>

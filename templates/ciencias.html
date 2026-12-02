@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aprende aqui</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+     <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+   
+</nav>
+    <h1>CIENCIAS</h1>
+    <div class="centro">
+            <button class="boton" onclick="saludar()">¿Cómo uso esta página?</button>
+            <button class="boton" onclick="cambiarColor()">cambiar Fondo</button>
+            <button class="boton" onclick="colorNormal()">Fondo normal</button>
+        </div>
+        <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido1()">ATMOSFERA- haz clik aqui </h2>
+        <div id="contenido1" class="contenido"> 
+            <P>Es la capa gaseosa que rodea la Tierra, compuesta principalmente por nitrógeno (78%) y oxígeno (21%),
+                 con pequeñas cantidades de argón, dióxido de carbono y vapor de agua.               
+                 La atmósfera regula la temperatura del planeta mediante el efecto invernadero, protege de la radiación ultravioleta y permite la respiración de los organismos 
+                 multicelulares. Además, es fundamental para los fenómenos meteorológicos y el clima global.</P>  
+        </div>
+        </div>
+        <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido2()">HIDROSFERA- haz clik aqui </h2>
+        <div id="contenido2" class="contenido"> 
+            <P>Incluye toda el agua del planeta, ya sea líquida, sólida o gaseosa, como océanos, ríos,
+                 lagos, acuíferos, glaciares y vapor de agua . La hidrosfera participa en el ciclo del agua, regula la temperatura y proporciona hábitats para los ecosistemas 
+                 acuáticos y terrestres. Es esencial para la supervivencia de todos los seres vivos.</P>  
+        </div>
+        </div>
+         <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido3()">GEOSFERA- haz clik aqui </h2>
+        <div id="contenido3" class="contenido"> 
+            <P>Comprende la parte sólida de la Tierra, incluyendo la corteza, el manto y el núcleo, 
+                así como montañas, valles y suelos . La biosfera interactúa con los demás sistemas mediante ciclos de nutrientes y energía, y es fundamental para mantener 
+                el equilibrio ecológico y los procesos biogeoquímicos.</P>  
+        </div>
+        </div>
+        <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido4()">BIOSFERA- haz clik aqui </h2>
+        <div id="contenido4" class="contenido"> 
+            <P>Es el conjunto de todos los organismos vivos del planeta, desde microorganismos hasta
+                 plantas y animales . La biosfera interactúa con los demás sistemas mediante ciclos de nutrientes y energía, y es fundamental para mantener el
+                  equilibrio ecológico y los procesos biogeoquímicos.</P>  
+        </div>
+        </div>
+        <div class="recuadro">
+            <h2 class="titulo" onclick="mostrarContenido5()">CRIOAFERA- haz clik aqui </h2>
+        <div id="contenido5" class="contenido"> 
+            <P>Incluye hielos y glaciares, principalmente en regiones polares y montañosas 
+                Aunque a veces se considera parte de la hidrosfera, la criosfera tiene un papel importante en la regulación climática y en el
+                 almacenamiento de agua dulce.</P>  
+        </div>
+        </div>
+        <div class="recuadro centro">
+            <h2>IMAGENES DE LOS SISTEMAS TERRESTRES</h2>
+            <h3>dandole clic a cada imagen te aparecen las caracteristicas de cada sistema</h3>
+
+            <img id="miImagen" src="{{ url_for('static', filename='imagenes/atmosfera.png') }}" alt="sistema" onclick="mensajeImagen()">
+
+            <button class="boton" onclick="cambiarImagen(1)">ATMOSFERA</button>
+            <button class="boton" onclick="cambiarImagen(2)">HIDROSFERA</button>
+            <button class="boton" onclick="cambiarImagen(3)">GEOSFERA</button>
+            <button class="boton" onclick="cambiarImagen(4)">BIOSFERA</button>
+            <button class="boton" onclick="cambiarImagen(5)">CRIOAFERA</button>
+         </div>     
+    <h1>ECOSISTEMAS</h1>   
+    <p></p>
+    <br>
+    <h2>BOSQUES Y SELVAS </h2>
+    <P>Los bosques y selvas de México son ecosistemas ricos en biodiversidad y servicios ambientales. Los bosques templados 
+        predominan en el norte y los de pino-encino en las zonas montañosas del Eje Neovolcánico. Las selvas secas se encuentran en el occidente   
+        y las selvas medianas y altas en la península. Estos ecosistemas no solo proporcionan recursos forestales, sino que también regulan ciclos
+        hidrológicos, contribuyen a la conservación de suelos y son hábitat de una gran diversidad de especies. La valoración económica y social
+        de estos bienes y servicios es fundamental para la conservación y la sostenibilidad de las comunidades locales. </P>
+    <img id="miImagen" src="{{ url_for('static', filename='imagenes/sevas.png') }}" alt="sistema">
+    <br>
+    <h2>MATORRALES</h2>
+    <p>Dado que ocupa alrededor del 30% del país con una amplia distribución, existen una gran cantidad de matorrales con diversa composición 
+        y estructura. Entre los nombres que se han utilizado están: matorral xerófilo (seco), cardonales, tetecheras, izotales, nopaleras, matorral
+         espinoso, matorral inerme (sin espinas) parvifolio (hojas pequeñas), magueyales, lechuguillales
+        , guapillales y chaparrales. INEGI (2005) los divide en los siguientes por orden de extensión:</p>
+        <img id="miImagen" src="{{ url_for('static', filename='imagenes/matorrales.png') }}" alt="sistema">
+    <h2>SABANA</h2>
+    <p>La sabana es un tipo de ecosistema formado por una llanura de gran extensión cubierta de pastizales y hierbas en la que hay escasos árboles dispersos. Las 
+        sabanas están ubicadas en áreas tropicales y subtropicales y se caracterizan por ser una zona de transición entre el semidesierto y la selva.</p>
+
+    <p>Las sabanas suelen tener dos estaciones diferenciadas, una que es templada y seca y otra que es húmeda y calurosa. Debido a esto, muchos de los animales que habitan en la sabana
+         migran en la época seca. Este tipo de ecosistema se caracteriza por tener un suelo carente de nutrientes en el que crecen pastizales que son de color verde claro o amarillo.</p> 
+
+    <p>Las zonas en las que predominan las sabanas son el continente africano (conocida como sabana africana), América del sur, Australia y la India. Una de las más reconocidas es la sabana del 
+        Serengueti en Tanzania.</p>  
+        <img id="miImagen" src="{{ url_for('static', filename='imagenes/sabana.png') }}" alt="sistema">
+        
+    <h2>PRADERAS</h2>
+    <P>Una pradera es un tipo de bioma que se caracteriza por un clima templado y una vegetación formada, en su mayoría, por hierbas, matorrales y escasos árboles. Las praderas son terrenos abiertos
+         y llanos que están ubicados en la parte central de los continentes y sus condiciones climatológicas están en el medio entre el clima desértico y el boscoso.</P>  
+         
+    <p>Existen dos tipos de praderas: las praderas tropicales y las praderas templadas, que se diferencian entre sí según el clima, la flora y la fauna.</p>   
+    
+    <p>La pradera tiene un suelo rico, por lo que es una de las zonas más explotadas y modificadas por la acción del ser humano a través del cultivo de maíz, soja, trigo, algodón y de 
+        la ganadería.</p>
+        <img id="miImagen" src="{{ url_for('static', filename='imagenes/pradera.png') }}" alt="sistema">
+
+    <h2>TUNDRAS</h2>
+    <p>La tundra es un bioma que se caracteriza por presentar un subsuelo helado, escasas precipitaciones y un terreno llano con falta de vegetación de árboles. El término tundra proviene del
+         ruso y quiere decir “llanura sin árboles”.</p>  
+         
+    <p>Es el bioma más frío del planeta, por lo que suele encontrarse en zonas cercanas a los polos, y tiene un paisaje característico y distintivo formado por una capa de nieve que cubre tanto el
+         suelo como los montes.</p>
+         
+    <p>La tundra ocupa alrededor del 10 % de la superficie terrestre y se encuentra mayormente en el hemisferio norte en la zona de Alaska, Islandia, Siberia, sur de Groenlandia, norte de Rusia, 
+        Escandinavia y norte de Canadá. En el hemisferio sur ocupa parte del continente antártico, zonas de cumbres entre Chile y Argentina y varias islas subantárticas.</p>
+        <img id="miImagen" src="{{ url_for('static', filename='imagenes/tundra.png') }}" alt="sistema">
+
+    <h2>DESIERTOS</h2>
+    <p>El desierto es un paisaje bioclimático (o bioma) que puede ser cálido o helado y que se caracteriza por tener bajos índices de precipitación, un clima seco, temperaturas extremas y un suelo 
+        árido. En los desiertos habitan escasas especies de flora y fauna (y también poblaciones humanas) que pudieron adaptarse a estas duras condiciones de vida.</p> 
+        
+    <p>Los desiertos ocupan aproximadamente un cuarto de la superficie del planeta y un 53 % corresponde a desiertos cálidos (como el Sahara) y el resto a desiertos helados (como la Antártida).
+         Los desiertos están distribuidos a lo largo y ancho de los cinco continentes, en zonas como el norte de África, el norte de México, la tundra de Rusia, la Antártida, las planicies gélidas 
+         de Groenlandia y Alaska y el norte de Chile y el sur de Argentina.</p>   
+         
+    <p>En los desiertos cálidos la erosión eólica y la radiación solar son muy intensa, las temperaturas son altas y el suelo suele ser arenoso, pedregoso o rocoso. Por su parte, en los desiertos 
+        polares, las temperaturas suelen estar por debajo de los 0 °C, el clima es seco y hay poca flora y fauna.</p>    
+        <img id="miImagen" src="{{ url_for('static', filename='imagenes/desierto.png') }}" alt="sistema"> 
+
+         <a class="boton" href="{{ url_for('materias') }}">VOLVER</a>
+
+
+    <Script>
+        function saludar() {
+            alert("¡Hola! Bienvenido a CIENCIAS. Haz clic en el título de cada tema para abrirlo.");
+        }
+         function cambiarColor() {
+        document.body.classList.add("fondo-azul");
+    }
+
+    function colorNormal() {
+        document.body.classList.remove("fondo-azul");
+    }
+        let actual = 1;
+        const mensajes ={
+            1:"capa de gases (78% nitrógeno, 21% oxígeno) que protege y regula la temperatura.",
+            2:"toda el agua del planeta, como océanos, ríos, lagos y acuíferos.",
+            3:"la parte sólida de la Tierra, con corteza, manto y núcleo",
+            4:"todos los seres vivos del planeta",
+            5:"hielo y glaciares de las regiones polares y montañosas"
+        }
+        const imagenes = {
+    1: "/static/imagenes/atmosfera.png",
+    2: "/static/imagenes/hidrosfera.png",
+    3: "/static/imagenes/geosfera.png",
+    4: "/static/imagenes/biosfera.png",
+    5: "/static/imagenes/crosfera.png"
+};
+
+function cambiarImagen(n) {      
+    actual = n;                  
+    document.getElementById("miImagen").src = imagenes[n];   
+}
+
+function mensajeImagen() {      
+    alert(mensajes[actual]);
+}
+         function cambiarImagen1() {
+            document.getElementById("miImagen").src = "/static/imagenes/atmosfera.png";
+        }
+
+        function cambiarImagen2() {
+            document.getElementById("miImagen").src = "/static/imagenes/hidrosfera.png";
+        }
+
+        function cambiarImagen3() {
+            document.getElementById("miImagen").src = "/static/imagenes/geosfera.png"
+        }
+         function cambiarImagen4() {
+            document.getElementById("miImagen").src = "/static/imagenes/biosfera.png";
+        }
+
+        function cambiarImagen5() {
+            document.getElementById("miImagen").src = "/static/imagenes/crosfera.png";
+        }
+        function mostrarContenido1() {
+            let contenido = document.getElementById("contenido1");
+            if (contenido.style.display === "block") {
+                contenido.style.display = "none";
+            }
+             else {
+                contenido.style.display = "block";}
+             }
+             function mostrarContenido2 () {
+            let contenido = document.getElementById("contenido2");
+            if (contenido.style.display === "block") {
+                contenido.style.display = "none";
+            }
+             else {
+                contenido.style.display = "block";}
+            }
+            function mostrarContenido3() {
+            let contenido = document.getElementById("contenido3");
+            if (contenido.style.display === "block") {
+                contenido.style.display = "none";
+            }
+             else {
+                contenido.style.display = "block";}
+            }
+            function mostrarContenido4() {
+            let contenido = document.getElementById("contenido4");
+            if (contenido.style.display === "block") {
+                contenido.style.display = "none";
+            }
+             else {
+                contenido.style.display = "block";}
+            }
+            function mostrarContenido5() {
+            let contenido = document.getElementById("contenido5");
+            if (contenido.style.display === "block") {
+                contenido.style.display = "none";
+            }
+        }
+        </Script>    
+        
+
+</body>
+</html>

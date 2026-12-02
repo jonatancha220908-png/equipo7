@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    
+   <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+</nav>
+<h1>CUESTIONARIOS</h1>
+<div class="contenedor-cosas">
+
+    <a href="{{ url_for('cmatematicas') }}" class="tarjetas">
+        <img src="{{ url_for('static', filename='imagenes/mats.png') }}" alt="cali">
+        <h2>Matemáticas</h2>
+    </a>
+
+    <a href="{{ url_for('clengua') }}" class="tarjetas">
+        <img src="{{ url_for('static', filename='imagenes/leng.png') }}" alt="cali">
+        <h2>Lengua y Comunicación</h2>
+    </a>
+
+    <a href="{{ url_for('cciencias') }}" class="tarjetas">
+        <img src="{{ url_for('static', filename='imagenes/cien.png') }}" alt="cali">
+        <h2>Ciencias</h2>
+    </a>
+
+    <a href="{{ url_for('chumanidades') }}" class="tarjetas">
+        <img src="{{ url_for('static', filename='imagenes/humi.png') }}" alt="cali">
+        <h2>Humanidades</h2>
+    </a>
+
+</div>
+    <a href="{{ url_for('home') }}" class="boton-volver">VOLVER</a>
+</body>
+</html>
+

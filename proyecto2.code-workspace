@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"name": "proyecto2",
+			"path": "."
+		},
+		{
+			"name": "templates",
+			"path": "../pagina/templates"
+		},
+		{
+			"name": "imagenes",
+			"path": "../pagina/static/imagenes"
+		}
+	],
+	"settings": {}
+}

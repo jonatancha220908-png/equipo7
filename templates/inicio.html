@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aprende aqui</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+</nav>
+
+<h1>INICIO</h1>
+
+<div class="contenedor-cosas">
+
+    <a href="{{ url_for('materias') }}" class="tarjetas">
+        <img src="{{ url_for('static', filename='imagenes/materiacs.png') }}" alt="Materias">
+        <h2>MATERIAS</h2>
+    </a>
+
+
+    <a href="{{ url_for('cuestionarios') }}" class="tarjetas">
+        <img src="{{ url_for('static', filename='imagenes/coest.png') }}" alt="Cuestionarios">
+        <h2>CUESTIONARIOS</h2>
+    </a>
+
+    <a href="{{ url_for('glosario') }}" class="tarjetas">
+        <img src="{{ url_for('static', filename='imagenes/not.png') }}" alt="Glosario">
+        <h2>GLOSARIO</h2>
+    </a>
+
+</div>
+
+<a href="{{ url_for('home') }}" class="boton-volver">VOLVER</a>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+</nav>
+    <h1>CUESTIONARIOS DE MOVIMIENTOS LITERARIOS</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. ¿Qué movimiento rescata la cultura grecolatina y pone al ser humano en el centro (antropocentrismo)?",
+  "2. ¿Cuál es una característica del Romanticismo?",
+  "3. ¿Qué movimiento busca retratar la vida cotidiana tal como es?",
+  "4. Rubén Darío es el principal representante del...",
+  "5. Gabriel García Márquez es un autor del...",
+  "6. Sor Juana Inés de la Cruz pertenece al...",
+  "7. ¿Qué movimiento del siglo XVIII da prioridad a la razón, el orden y el equilibrio?",
+  "8. ¿Qué movimiento explora los sueños y el subconsciente?",
+  "9. Émile Zola es un autor del...",
+  "10. ¿Qué caracteriza a las vanguardias del siglo XX?",
+  "11. El Cantar de Mio Cid es una obra de...",
+  "12. Gustavo Adolfo Bécquer y sus Rimas se asocian con el...",
+  "13. La novela Madame Bovary, de Flaubert, pertenece al...",
+  "14. ¿Qué vanguardia presenta los objetos desde varios ángulos a la vez?",
+  "15. ¿Qué busca el Modernismo en su escritura?"
+];
+
+var opciones = [
+  ["Renacimiento", "Romanticismo", "Realismo"],
+  ["Descripción objetiva de la realidad", "Exaltación de los sentimientos y la libertad", "Razón, orden y equilibrio"],
+  ["Modernismo", "Romanticismo", "Realismo"],
+  ["Modernismo", "Barroco", "Realismo"],
+  ["Naturalismo", "Realismo mágico", "Neoclasicismo"],
+  ["Neoclasicismo", "Vanguardismo", "Barroco"],
+  ["Surrealismo", "Neoclasicismo", "Romanticismo"],
+  ["Realismo", "Naturalismo", "Surrealismo"],
+  ["Naturalismo", "Barroco", "Modernismo"],
+  ["Se apegan a las reglas clásicas", "Rompen con lo tradicional y experimentan con nuevas formas", "Imitan a los autores grecolatinos"],
+  ["Romanticismo", "Barroco", "Edad Media"],
+  ["Romanticismo", "Realismo", "Neoclasicismo"],
+  ["Romanticismo", "Realismo", "Surrealismo"],
+  ["Cubismo", "Realismo", "Barroco"],
+  ["Un lenguaje sencillo y cotidiano", "Rechazar por completo la belleza", "La belleza formal y la musicalidad"]
+];
+
+var correctas = [0, 1, 2, 0, 1, 2, 1, 2, 0, 1, 2, 0, 1, 0, 2];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+<a href="{{ url_for('clengua') }}" class="boton-volver">VOLVER</a>
+
+
+</body>
+</html>

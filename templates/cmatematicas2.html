@@ -1,0 +1,86 @@
+<DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">video</a>
+</nav>
+<h1>CUESTIONARIO DE ECUACIONES DE SEGUNDO GRADO</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. ¿Cuál es una ecuación de segundo grado?",
+  "2. ¿Cuál es la forma general de una ecuación de segundo grado?",
+  "3. Resuelve: x² = 49",
+  "4. Resuelve: x² - 5x + 6 = 0",
+  "5. Resuelve: x² - 9 = 0",
+  "6. Resuelve: x² + 7x + 12 = 0",
+  "7. ¿Cuál es la fórmula general?",
+  "8. Si el discriminante (b² - 4ac) es negativo, ¿qué pasa?",
+  "9. ¿Cuánto vale el discriminante de x² + 4x + 4 = 0?",
+  "10. Resuelve: x² - 4x = 0"
+];
+
+var opciones = [
+  ["2x + 3 = 7", "x² - 5x + 6 = 0", "x³ = 8"],
+  ["ax + b = 0", "ax² + bx + c = 0", "ax³ + b = 0"],
+  ["x = 7", "x = 7 y x = -7", "x = 24.5"],
+  ["x = 2 y x = 3", "x = -2 y x = -3", "x = 1 y x = 6"],
+  ["x = 9", "x = 3 y x = -3", "x = 81"],
+  ["x = 3 y x = 4", "x =-3 y x = -4", "x = -2 y x = -6"],
+  ["x = (-b ± √(b² - 4ac)) / 2a", "x = (b ± √(b² + 4ac)) / 2a", "x = (-b ± √(b² - 4ac)) / a"],
+  ["Tiene 2 soluciones reales", "No tiene soluciones reales", "Tiene 1 solución"],
+  ["0", "8", "16"],
+  ["x = 0 y x = 4", "x = 4 solamente", "x = 2 y x = -2"]
+];
+
+var correctas = [1, 1, 1, 0, 1, 1, 0, 1, 0, 0];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 10) + "%";
+
+  if (actual == 10) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de 10";
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+
+<a href="{{ url_for('cmatematicas3') }}" class="boton-volver">SIGIENTE</a>
+
+</body>
+</html>

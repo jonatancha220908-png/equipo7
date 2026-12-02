@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de alumnos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <h1>Registro de alumnos</h1>
+
+    <div class="contenedor">
+        <form action="/registrar" method="POST">
+
+            <label for="Id">Número de control</label>
+            <input type="text" id="Id" name="Id" required>
+
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="edad">Edad</label>
+            <input type="number" id="edad" name="edad" required>
+
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" required>
+
+            <label for="grupo">Grupo</label>
+            <input type="text" id="grupo" name="grupo" required>
+
+            <button type="submit">Registrar alumno</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

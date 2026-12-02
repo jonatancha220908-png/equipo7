@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>aprende aqui</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    
+</head>
+
+<body>
+        
+    <div class="logo-circular">
+    <img src="{{ url_for('static', filename='imagenes/log.png') }}" alt="Logo">
+    </div>
+    
+    <h1>BIENVENIDO A NUESTRO SITIO WEB </h1>
+    <P> En este sitio web te ayudaremos a mejorar tus conocimientos </P>
+    <Div class="recuadro">
+        <h4>NUESTRO PROPOSITO ES:</h4>
+        <P>Ayudar a estudiantes a mejorar su situacion academica, fortalecer
+            sus conocimientos y comprender temas para ampliar sus horizontes 
+        </P>
+    </Div>
+
+    <div class="botones">
+
+    <a href="{{ url_for('formulario_registro') }}" class="boton">REGÍSTRATE</a>
+    </div>
+
+    <div class="botonx">
+        <a href="{{ url_for('buscar') }}" class="botons">INICIAR</a>
+    </div>
+
+
+
+
+    
+
+
+    
+</body>
+</html>

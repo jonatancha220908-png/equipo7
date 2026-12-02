@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    
+</nav>
+    <h1>CUESTIONARIO ETICA Y MORAL</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. El conjunto de normas, costumbres y valores que una sociedad considera correctos es la...",
+  "2. La reflexión filosófica sobre la moral es la...",
+  "3. La palabra moral viene del latín...",
+  "4. La palabra ética viene del griego...",
+  "5. Mores significa...",
+  "6. «No se debe mentir», como norma que te enseñan, es un ejemplo de...",
+  "7. Preguntarte por qué está mal mentir y si siempre lo está es...",
+  "8. ¿Cuál varía según la cultura, la época y la religión?",
+  "9. ¿Cuál tiene un enfoque práctico, de qué hacer y qué no?",
+  "10. En resumen, la moral es lo que se vive y se practica, y la ética es..."
+];
+
+var opciones = [
+  ["Ética", "Moral", "Ontología"],
+  ["Ética", "Moral", "Costumbre"],
+  ["Ethos", "Ontos", "Mores"],
+  ["Mores", "Ethos", "Logos"],
+  ["Carácter", "Costumbres", "Ser"],
+  ["Ética", "Ontología", "Moral"],
+  ["Ética", "Moral", "Una costumbre"],
+  ["La ética", "La moral", "Ninguna"],
+  ["La ética", "La metafísica", "La moral"],
+  ["Pensar sobre eso", "Lo mismo que la moral", "Una religión"]
+];
+
+var correctas = [1, 0, 2, 1, 1, 2, 0, 1, 2, 0];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+
+</body>
+</html>

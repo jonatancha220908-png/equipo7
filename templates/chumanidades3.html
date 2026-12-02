@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    
+</nav>
+    <h1>CUESTIONARIO DE METAFISICA</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. La metafísica estudia...",
+  "2. El nombre metafísica significa...",
+  "3. ¿De qué filósofo eran las obras que se ordenaron así?",
+  "4. ¿Cuál es un tema de la metafísica?",
+  "5. ¿Cuál de estos temas también es metafísico?",
+  "6. La ontología es una parte de la...",
+  "7. ¿Qué abarca más temas?",
+  "8. Las causas y el origen de todo son un tema de...",
+  "9. La metafísica va más allá de...",
+  "10. Dios y lo trascendente se estudian en..."
+];
+
+var opciones = [
+  ["Solo el cuerpo humano", "Las costumbres de una sociedad", "La realidad en su conjunto y sus principios últimos"],
+  ["Lo que está después de la física", "Lo que está antes de la vida", "La física moderna"],
+  ["Platón", "Aristóteles", "Sócrates"],
+  ["La receta del pozole", "El tiempo y el espacio", "El precio del dólar"],
+  ["El alma, la mente y la libertad", "El horario de la escuela", "La tarea de matemáticas"],
+  ["Ética", "Metafísica", "Química"],
+  ["La ontología", "La metafísica", "Los dos abarcan lo mismo"],
+  ["Metafísica", "Deportes", "Moda"],
+  ["Lo que podemos medir o ver", "Lo que pensamos", "Lo que sentimos"],
+  ["Ética", "La metafísica", "Geometría"]
+];
+
+var correctas = [2, 0, 1, 1, 0, 1, 1, 0, 0, 1];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+<a href="{{ url_for('chumanidades4') }}" class="boton-volver">SIGUIENTE</a>
+
+
+</body>
+</html>

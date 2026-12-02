@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionarios de matemáticas</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    
+</nav>
+
+<h1>CUESTIONARIOS DE MATEMATICAS</h1>
+
+<div class="contenedor-cosas">
+
+    <a href="{{ url_for('cmatematicas1') }}" class="tarjetas">
+        <h2>ECUACIONES DE PRIMER GRADO</h2>
+    </a>
+
+    <a href="{{ url_for('cmatematicas2') }}" class="tarjetas">
+        <h2>ECUACIONES DE SEGUNDO GRADO</h2>
+    </a>
+
+    <a href="{{ url_for('cmatematicas3') }}" class="tarjetas">
+        <h2>ECUACIONES DE TERCER GRADO</h2>
+    </a>
+
+</div>
+<a href="{{ url_for('cuestionarios') }}" class="boton-volver">VOLVER</a>
+
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+   <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    
+</nav>
+    <h1>CUESTIONARIO DE SISTEMAS TERRESTRES</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. ¿Cuáles son los cuatro subsistemas principales de la Tierra?",
+  "2. ¿Qué subsistema comprende toda el agua del planeta?",
+  "3. ¿Cómo se llama la capa de gases que rodea la Tierra?",
+  "4. La biosfera es el conjunto de...",
+  "5. La geosfera comprende...",
+  "6. ¿Cuál es la capa más externa y delgada de la geosfera?",
+  "7. ¿En qué capa de la atmósfera ocurre el clima?",
+  "8. ¿En qué capa de la atmósfera está la capa de ozono?",
+  "9. ¿Cuál es el gas más abundante en la atmósfera?",
+  "10. ¿Qué porcentaje del agua del planeta es salada, aproximadamente?",
+  "11. ¿Cómo se llama la parte congelada de la hidrosfera?",
+  "12. ¿Cuál es la parte más caliente del interior de la Tierra?",
+  "13. ¿Cuál es la capa más gruesa del interior de la Tierra?",
+  "14. ¿Cómo se llama el proceso por el que el agua líquida pasa a vapor?",
+  "15. Las placas tectónicas se mueven sobre...",
+  "16. Un huracán es una interacción entre la atmósfera y...",
+  "17. Cuando la lluvia desgasta una montaña, interactúan...",
+  "18. ¿Qué ciclo explica cómo circula el agua entre los subsistemas de la Tierra?"
+];
+
+var opciones = [
+  ["Geosfera, hidrosfera, atmósfera y biosfera", "Litosfera, estratosfera, troposfera y mesosfera", "Núcleo, manto, corteza y océano"],
+  ["Atmósfera", "Hidrosfera", "Geosfera"],
+  ["Atmósfera", "Biosfera", "Litosfera"],
+  ["Rocas y minerales", "Agua dulce y salada", "Todos los seres vivos"],
+  ["Solo los gases", "La parte sólida de la Tierra: corteza, manto y núcleo", "Solo los océanos"],
+  ["Manto", "Núcleo", "Corteza"],
+  ["Troposfera", "Estratosfera", "Mesosfera"],
+  ["Troposfera", "Estratosfera", "Termosfera"],
+  ["Oxígeno", "Dióxido de carbono", "Nitrógeno"],
+  ["3%", "50%", "97%"],
+  ["Criosfera", "Litosfera", "Biosfera"],
+  ["Corteza", "Núcleo", "Manto"],
+  ["Corteza", "Manto", "Núcleo interno"],
+  ["Condensación", "Evaporación", "Precipitación"],
+  ["La astenosfera (parte del manto)", "La atmósfera", "La biosfera"],
+  ["La hidrosfera (el océano)", "El núcleo", "La criosfera"],
+  ["Biosfera y criosfera", "Hidrosfera y geosfera", "Solo la atmósfera"],
+  ["Ciclo de las rocas", "Ciclo del carbono", "Ciclo del agua"]
+];
+
+var correctas = [0, 1, 0, 2, 1, 2, 0, 1, 2, 2, 0, 1, 1, 1, 0, 0, 1, 2];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+<a href="{{ url_for('cciencias2') }}" class="boton-volver">SIGUIENTE</a>
+
+
+</body>
+</html>

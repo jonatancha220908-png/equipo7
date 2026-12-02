@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende aquí</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+     <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+</nav>
+
+<div class="pagina">
+    <h1>HUMANIDADES</h1>
+
+    <div class="centro">
+        <button class="boton" onclick="saludar()">¿Cómo uso esta página?</button>
+        <button class="boton" onclick="cambiarColor()">cambiar fondo</button>
+        <button class="boton" onclick="colorNormal()">Fondo normal</button>
+    </div>
+
+    <h2>¿Qué es?</h2>
+    <button class="boton" onclick="mostrardefinicion()">DEFINICION</button>
+
+    
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('asombro')">ASOMBRO ADMIRATIVO - haz clic aquí</h2>
+        <div id="asombro" class="contenido">
+            <p>El asombro admirativo es una emoción compleja que surge cuando experimentamos o presenciamos algo maravilloso, vasto, aterrador, inspirador, asombroso o alucinante. Puede desencadenarse por experiencias tan diversas como caminar por un paisaje natural indómito, contemplar una obra de arte o arquitectura de gran complejidad, tener una experiencia espiritual o religiosa o presenciar una hazaña atlética aparentemente imposible.</p>
+        </div>
+    </div>
+
+    
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('tipos')">TIPOS DE ASOMBRO - haz clic aquí</h2>
+        <div id="tipos" class="contenido">
+            <p>Para los filósofos, el asombro es el punto de partida de la filosofía: nos asombramos, nos preguntamos y empezamos a buscar respuestas. Se pueden distinguir tres tipos:</p>
+            <h3>1. Asombro admirativo</h3>
+            <p>Surge ante lo bello, lo grandioso o lo sublime: un atardecer, el mar, una obra de arte. Nos produce admiración y gusto.</p>
+            <h3>2. Asombro de extrañeza o perplejidad</h3>
+            <p>Surge ante lo desconocido o lo que no entendemos: un fenómeno raro, una pregunta sin respuesta clara. Nos lleva a preguntar y a investigar.</p>
+            <h3>3. Asombro de angustia o temor</h3>
+            <p>Surge ante lo terrible o lo que nos rebasa: la muerte, la enfermedad, lo incierto. Nos hace pensar en nuestra fragilidad y en el sentido de la vida.</p>
+            <p class="nota">Ojo: hay autores que los clasifican distinto. Si tu maestro o tu libro los nombra de otra forma, ajusta estos títulos a como te los dieron.</p>
+        </div>
+    </div>
+
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('ontologia')">ONTOLOGÍA - haz clic aquí</h2>
+        <div id="ontologia" class="contenido">
+            <p>La ontología es la rama de la filosofía que estudia el <b>ser</b>: qué es lo que existe y cuáles son sus características más generales. Viene del griego <i>ontos</i> (ser) y <i>logos</i> (estudio).</p>
+            <p><b>Preguntas que se hace:</b></p>
+            <ul>
+                <li>¿Qué significa que algo exista?</li>
+                <li>¿Qué tipos de cosas hay (objetos, personas, ideas, números)?</li>
+                <li>¿Qué es lo que cambia y qué es lo que permanece?</li>
+            </ul>
+            <p><b>Ejemplo:</b> preguntarte si una idea, como la justicia, "existe" igual que una mesa, es una pregunta ontológica.</p>
+        </div>
+    </div>
+
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('metafisica')">METAFÍSICA - haz clic aquí</h2>
+        <div id="metafisica" class="contenido">
+            <p>La metafísica estudia la <b>realidad en su conjunto y sus principios últimos</b>, lo que está más allá de lo que podemos medir o ver. El nombre viene de "lo que está después de la física", porque así se ordenaron las obras de Aristóteles.</p>
+            <p><b>Temas de los que se ocupa:</b></p>
+            <ul>
+                <li>El ser y la existencia.</li>
+                <li>Las causas y el origen de todo.</li>
+                <li>El tiempo y el espacio.</li>
+                <li>El alma, la mente y la libertad.</li>
+                <li>Dios y lo trascendente.</li>
+            </ul>
+            <p><b>Relación con la ontología:</b> la ontología suele verse como una parte de la metafísica, la que se enfoca en el ser. La metafísica abarca más temas.</p>
+        </div>
+    </div>
+
+    <div class="recuadro">
+        <h2 class="titulo" onclick="abrir('etica')">ÉTICA Y MORAL: ¿EN QUÉ SE DIFERENCIAN? - haz clic aquí</h2>
+        <div id="etica" class="contenido">
+            <p>Se usan como sinónimos en la calle, pero no son lo mismo:</p>
+            <table>
+                <tr><th></th><th>Moral</th><th>Ética</th></tr>
+                <tr><td><b>Qué es</b></td><td>Conjunto de normas, costumbres y valores que una sociedad considera correctos.</td><td>Reflexión filosófica sobre la moral: por qué algo es bueno o malo.</td></tr>
+                <tr><td><b>Origen de la palabra</b></td><td>Latín <i>mores</i> (costumbres).</td><td>Griego <i>ethos</i> (carácter, modo de ser).</td></tr>
+                <tr><td><b>Enfoque</b></td><td>Práctico: dice qué hacer y qué no.</td><td>Teórico: analiza y fundamenta las normas.</td></tr>
+                <tr><td><b>Varía según...</b></td><td>La cultura, la época y la religión.</td><td>Busca principios más generales para todos.</td></tr>
+                <tr><td><b>Ejemplo</b></td><td>"No se debe mentir" (norma que te enseñan).</td><td>Preguntarte por qué está mal mentir y si siempre lo está.</td></tr>
+            </table>
+            <p><b>En resumen:</b> la moral es lo que se vive y se practica; la ética es pensar sobre eso.</p>
+        </div>
+    </div>
+</div>
+ <a class="boton" href="{{ url_for('materias') }}">VOLVER</a>
+
+<script>
+    function saludar() {
+        alert("¡Hola! Bienvenido a HUMANIDADES. Haz clic en el título de cada tema para abrirlo.");
+    }
+
+    function cambiarColor() {
+        document.body.classList.add("fondo-azul");
+    }
+
+    function colorNormal() {
+        document.body.classList.remove("fondo-azul");
+    }
+
+    function mostrardefinicion() {
+        alert("Las humanidades son las disciplinas que estudian al ser humano, su pensamiento, su cultura y su manera de entender el mundo.");
+    }
+
+    function abrir(id) {
+    let elegido = document.getElementById(id);
+    let estabaAbierto = elegido.style.display === "block";
+
+    document.getElementById("asombro").style.display = "none";
+    document.getElementById("tipos").style.display = "none";
+    document.getElementById("ontologia").style.display = "none";
+    document.getElementById("metafisica").style.display = "none";
+    document.getElementById("etica").style.display = "none";
+
+    if (estabaAbierto === false) {
+        elegido.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

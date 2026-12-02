@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('materias') }}">Materias</a>
+    <a href="{{ url_for('cuestionarios') }}">cuestionarios</a>
+    <a href="{{ url_for('glosario') }}">glosario</a>
+    
+</nav>
+    <h1>CUESTIONARIO DE TIPOS DE ASOMBRO</h1>
+
+<div id="fondo"><div id="barra"></div></div>
+<h3 id="pregunta"></h3>
+<button id="a" onclick="responder(0)"></button>
+<button id="b" onclick="responder(1)"></button>
+<button id="c" onclick="responder(2)"></button>
+
+<script>
+var preguntas = [
+  "1. Para los filósofos, el asombro es...",
+  "2. El asombro admirativo surge ante...",
+  "3. Ver un atardecer en el mar y quedarte maravillado es asombro...",
+  "4. El asombro de extrañeza surge ante...",
+  "5. ¿A qué nos lleva el asombro de extrañeza?",
+  "6. Pensar en la muerte y en nuestra fragilidad produce asombro de...",
+  "7. Ver un fenómeno raro que no puedes explicar te causa asombro de...",
+  "8. ¿Qué nos produce el asombro admirativo?",
+  "9. ¿Cuántos tipos de asombro vimos?",
+  "10. El asombro de angustia nos hace pensar en..."
+];
+
+var opciones = [
+  ["Una emoción sin importancia", "El punto de partida de la filosofía", "El final de la filosofía"],
+  ["Lo feo y lo aburrido", "Lo terrible y lo incierto", "Lo bello, lo grandioso o lo sublime"],
+  ["Admirativo", "De extrañeza", "De angustia"],
+  ["Lo que ya conocemos bien", "Lo desconocido o lo que no entendemos", "Lo que nos da gusto"],
+  ["A preguntar y a investigar", "A olvidar el tema", "A quedarnos callados"],
+  ["Admiración", "Extrañeza", "Angustia o temor"],
+  ["Extrañeza o perplejidad", "Admiración", "Angustia"],
+  ["Miedo y tristeza", "Admiración y gusto", "Enojo"],
+  ["Dos", "Cuatro", "Tres"],
+  ["Nuestra fragilidad y el sentido de la vida", "La belleza de un paisaje", "Una obra de arte"]
+];
+
+var correctas = [1, 2, 0, 1, 0, 2, 0, 1, 2, 0];
+
+var actual = 0;
+var puntos = 0;
+
+function mostrar() {
+  document.getElementById("barra").style.width = (actual * 100 / preguntas.length) + "%";
+
+  if (actual == preguntas.length) {
+    document.getElementById("pregunta").innerHTML = "Calificación: " + puntos + " de " + preguntas.length;
+    document.getElementById("a").style.display = "none";
+    document.getElementById("b").style.display = "none";
+    document.getElementById("c").style.display = "none";
+    return;
+  }
+
+  document.getElementById("pregunta").innerHTML = preguntas[actual];
+  document.getElementById("a").innerHTML = "a) " + opciones[actual][0];
+  document.getElementById("b").innerHTML = "b) " + opciones[actual][1];
+  document.getElementById("c").innerHTML = "c) " + opciones[actual][2];
+}
+
+function responder(eleccion) {
+  if (eleccion == correctas[actual]) {
+    puntos = puntos + 1;
+  }
+  actual = actual + 1;
+  mostrar();
+}
+
+mostrar();
+</script>
+<a href="{{ url_for('chumanidades2') }}" class="boton-volver">SIGUIENTE</a>
+
+
+</body>
+</html>
