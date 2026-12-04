@@ -420,3 +420,23 @@ label {
     font-weight: bold;
     margin: 15px 0 4px 5%;
 }
+@media (max-width: 768px) {
+    body { zoom: 1; }
+
+    h1 { font-size: 28px; margin: 25px 10px 10px; }
+
+    nav { padding: 8px; gap: 4px; }
+    nav a { font-size: 15px; padding: 6px 10px; }
+
+    .pagina { grid-template-columns: 1fr; }
+    .mitad { flex: 1 1 100%; min-width: 0; }
+
+    .recuadro { width: 94%; padding: 15px; }
+    .mitad .recuadro { width: 100%; }
+
+    .contenedor-cosas { grid-template-columns: minmax(0, 320px); gap: 15px; }
+    .tarjetas { height: 220px; }
+
+    #miImagen, .imagenes { height: auto; }
+    .formula { font-size: 17px; overflow-wrap: anywhere; }
+}
